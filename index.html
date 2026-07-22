@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Hub</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-color: #EBF5ED;
+        }
+        .container {
+            margin: 5px;
+        }
+        .img-container {
+            position: relative;
+        }
+        .bird-img {
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            aspect-ratio: 16/9;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .bird-img::-webkit-scrollbar {
+            display: none;
+        }
+        .bird-img img {
+            flex: 1 0 100%;
+            scroll-snap-align: start;
+            object-fit: cover;
+        }
+        .nav-slide {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-slide a {
+            position: relative;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            bottom: 15px;
+            background-color: white;
+        }
+        .bird-name h1 {
+            background-color: green;
+            padding: 5px;
+            margin: 10px;
+            border-radius: 10px;
+            text-align: center;
+            color: #EBF5ED;
+        }
+        .bird-name p {
+            margin: 15px;
+            color: black;
+        }
+        .audio-heading {
+            margin: 15px;
+            border-radius: 10px;
+            gap: 5px;
+            background-color: white;
+        }
+        .audio-heading h4{
+            padding-top: 10px;
+            padding-left: 10px;
+        }
+        .audio {
+            position: relative;
+            top: -5px;
+            display: flex;
+            flex-direction: row;
+            padding: 0px 10px;
+        }
+        .play-btn img {
+            height: 40px;
+        }
+        .play-btn #waveform {
+            left: 40px;
+        }
+        .location-heading h4{
+            margin: 15px 15px 5px 15px;
+        }
+        .location{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .location img {
+            width: 90vw;
+        }
+        #seenBtn button{
+            position: fixed;
+            left: 5vw;
+            bottom: 10px;
+            width: 90vw;
+            height: 35px;
+            margin-top: 10px 10px 0px 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: green;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+    </style>
+    <script src="https://unpkg.com/wavesurfer.js@7"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="img-container">
+            <div class="bird-img">
+                <img id="img-1"
+                    src="Peacock1.jpg"
+                    alt="">
+                <img id="img-2"
+                    src="Peacock2.jpg"
+                    alt="">
+                <img id="img-3"
+                    src="Peacock3.jpg"
+                    alt="">
+            </div>
+            <div class="nav-slide">
+                <a href="#img-1"></a>
+                <a href="#img-2"></a>
+                <a href="#img-3"></a>
+            </div>
+        </div>
+        <div class="bird-name">
+            <h1>Peacock</h1>
+            <p>Peacocks are the male peafowl, known for their vibrant plumage, long tail feathers, and elaborate courtship displays, with three main species: Indian, Green, and Congo peafowl.</p>
+            <p>Peafowl are large, omnivorous birds belonging to the pheasant family—with "peacock" strictly referring to the iridescent male, known for its magnificent train of fanned feathers used in courtship displays, while females are called peahens. Native to the forests, scrublands, and open savannas of South and Southeast Asia (and one species in Central Africa), these highly adaptable birds spend their days foraging on the ground for seeds, insects, and small reptiles, but fly up into tall tree canopies at night to roost safely away from predators. They typically live in small social groups consisting of a single male and a harem of females, and they have adapted so well to human presence that they now thrive globally in agricultural areas, parks, and suburban neighborhoods.</p>
+        </div>
+        <div class="audio-heading">
+            <h4>Peacock voice</h4>
+            <div class="audio">
+                <div class="play-btn">
+                    <img src="play_button.jpg" id="playBtn">
+                </div>
+                <div id="waveform"></div>
+            </div>
+        </div>
+        <div class="location-heading">
+            <h4>Range</h4>
+        </div>
+        <div class="location">
+            <img src="location.jpg">
+        </div>
+    </div>
+    <div id="seenBtn">
+            <button>Seen This</button>
+    </div>
+    <script>
+        const playBtn = document.getElementById("playBtn");
+
+        const wavesurfer = WaveSurfer.create({
+            container: '#waveform',
+            waveColor: 'gray',
+            progressColor: 'green',
+            url: 'Peacock.mp3',
+            barWidth: 4,
+            barRadius: 4,
+            responsive: true,
+            height: 40,
+            width: 275
+        });
+        wavesurfer.load('Peacock.mp3');
+
+        playBtn.onclick = function(){
+            wavesurfer.playPause();
+            if(playBtn.src.includes('play_button.jpg')){
+                playBtn.src = 'pause_button.jpg';
+            }
+            else{
+                playBtn.src = 'play_button.jpg';
+            }
+        wavesurfer.on('finish', function(){
+            playBtn.src = 'play_button.jpg';
+            wavesurfer.stop()
+        });
+        };
+    </script>
+</body>
+
+</html>
